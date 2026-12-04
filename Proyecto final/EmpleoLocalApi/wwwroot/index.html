@@ -5,113 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Empleo Local</title>
     <link rel="stylesheet" href="estilos.css">
-
-    <style>
-        .pantalla[hidden] {
-            display: none !important;
-        }
-
-        .acciones {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-
-            .acciones button,
-            .departamentos button {
-                width: 65%;
-                min-height: 38px;
-            }
-
-        .departamentos {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 9px;
-        }
-
-        .oferta {
-            background: white;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            padding: 12px;
-            margin: 12px auto;
-            max-width: 550px;
-            text-align: left;
-        }
-
-            .oferta h3 {
-                margin: 0 0 8px;
-            }
-
-        .btn-aplicar {
-            margin-top: 8px;
-            padding: 8px 16px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .departamento-titulo {
-            margin-top: 25px;
-            border-bottom: 2px solid #555;
-            padding-bottom: 6px;
-        }
-
-        input, select, textarea {
-            display: block;
-            width: 65%;
-            min-height: 35px;
-            margin: 10px auto;
-            padding: 6px;
-            box-sizing: border-box;
-            font-family: inherit;
-        }
-
-        label {
-            display: block;
-            width: 65%;
-            margin: 12px auto -6px auto;
-            text-align: left;
-            font-size: 0.9rem;
-            font-weight: bold;
-        }
-
-        .solicitud-guardada {
-            background: #e3f2fd;
-            border: 1px solid #2196f3;
-            border-radius: 6px;
-            padding: 12px;
-            margin: 12px auto;
-            max-width: 550px;
-            text-align: left;
-        }
-
-            .solicitud-guardada h3 {
-                margin: 0 0 5px;
-                color: #0d47a1;
-            }
-
-            .solicitud-guardada p {
-                margin: 3px 0;
-                font-size: 0.9rem;
-            }
-
-        .mensaje-exito {
-            color: #2e7d32;
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin: 20px 0;
-        }
-    </style>
 </head>
 
 <body>
 
     <div class="ventana">
 
-        
-        <section id="pantalla1" class="pantalla">
+
+        <section id="pantalla0" class="pantalla">
+            <h1>EMPLEO LOCAL</h1>
+            <h2>Bienvenido</h2>
+            <button id="btnIniciar">Iniciar</button>
+        </section>
+
+        <section id="pantalla1" class="pantalla" hidden>
             <h1>EMPLEO LOCAL</h1>
             <h2>Encuentra el trabajo que necesitas</h2>
 
@@ -133,7 +40,7 @@
         </section>
 
 
-        
+
         <section id="pantalla2" class="pantalla" hidden>
             <h1>BUSCAR EMPLEO</h1>
             <h2>Escribe el puesto y selecciona el departamento</h2>
@@ -152,7 +59,7 @@
         </section>
 
 
-        
+
         <section id="pantalla3" class="pantalla" hidden>
             <h1>EMPLEOS DISPONIBLES</h1>
             <h2>Selecciona un departamento</h2>
@@ -166,7 +73,7 @@
         </section>
 
 
-        
+
         <section id="pantalla4" class="pantalla" hidden>
             <h1 id="tituloResultados">OFERTAS DE EMPLEO</h1>
 
@@ -179,7 +86,7 @@
         </section>
 
 
-        
+
         <section id="pantalla5" class="pantalla" hidden>
             <h1>SOLICITUD DE EMPLEO</h1>
             <h2 id="subtituloPuesto">Aplicando a: Puesto</h2>
@@ -239,7 +146,7 @@
             <button class="btnInicio">Inicio</button>
         </section>
 
-       
+
         <section id="pantalla6" class="pantalla" hidden>
             <div class="mensaje-exito">¡SOLICITUD ENVIADA!</div>
             <h2>NOS CONTACTAREMOS CONTIGO MUY PRONTO</h2>
@@ -250,7 +157,7 @@
             <button class="btnInicio">Volver al Inicio</button>
         </section>
 
-     
+
         <section id="pantalla7" class="pantalla" hidden>
             <h1>MIS SOLICITUDES</h1>
             <h2>Historial de empleos a los que has aplicado</h2>
@@ -267,265 +174,275 @@
 
 
     <script>
-                const nombresDepartamentos = [
-                    "Ahuachapán", "Santa Ana", "Sonsonate", "Chalatenango",
-                    "La Libertad", "San Salvador", "Cuscatlán", "La Paz",
-                    "Cabañas", "San Vicente", "Usulután", "San Miguel",
-                    "Morazán", "La Unión"
-                ];
+                        const nombresDepartamentos = [
+                            "Ahuachapán", "Santa Ana", "Sonsonate", "Chalatenango",
+                            "La Libertad", "San Salvador", "Cuscatlán", "La Paz",
+                            "Cabañas", "San Vicente", "Usulután", "San Miguel",
+                            "Morazán", "La Unión"
+                        ];
 
-                let empleoSeleccionado = null;
+                        let empleoSeleccionado = null;
 
-               
-                function mostrarPantalla(numero) {
-                    for (let i = 1; i <= 7; i++) {
-                        const elemento = document.getElementById("pantalla" + i);
-                        if (elemento) {
-                            elemento.hidden = (i !== numero);
+
+                        function mostrarPantalla(numero) {
+                            for (let i = 0; i <= 7; i++) {
+                                const elemento = document.getElementById("pantalla" + i);
+                                if (elemento) {
+                                    elemento.hidden = (i !== numero);
+                                }
+                            }
+                            window.scrollTo(0, 0);
                         }
-                    }
-                    window.scrollTo(0, 0);
-                }
 
-                const selectDepartamento = document.getElementById("departamentoBusqueda");
+                        const selectDepartamento = document.getElementById("departamentoBusqueda");
 
-                nombresDepartamentos.forEach(function (departamento) {
-                    const opcion = document.createElement("option");
-                    opcion.value = departamento;
-                    opcion.textContent = departamento;
-                    selectDepartamento.appendChild(opcion);
-                });
+                        nombresDepartamentos.forEach(function (departamento) {
+                            const opcion = document.createElement("option");
+                            opcion.value = departamento;
+                            opcion.textContent = departamento;
+                            selectDepartamento.appendChild(opcion);
+                        });
 
-                const listaDepartamentos = document.getElementById("listaDepartamentos");
+                        const listaDepartamentos = document.getElementById("listaDepartamentos");
 
-                nombresDepartamentos.forEach(function (departamento) {
-                    const boton = document.createElement("button");
-                    boton.textContent = departamento;
-                    boton.addEventListener("click", function () {
-                        consultarEmpleos("", departamento, 3);
-                    });
-                    listaDepartamentos.appendChild(boton);
-                });
+                        nombresDepartamentos.forEach(function (departamento) {
+                            const boton = document.createElement("button");
+                            boton.textContent = departamento;
+                            boton.addEventListener("click", function () {
+                                consultarEmpleos("", departamento, 3);
+                            });
+                            listaDepartamentos.appendChild(boton);
+                        });
 
-                document.getElementById("btnBuscarEspecifico").addEventListener("click", function () {
-                    mostrarPantalla(2);
-                });
+                        document.getElementById("btnIniciar").addEventListener("click", function () {
+                            mostrarPantalla(1);
+                        });
 
-                document.getElementById("btnGeneral").addEventListener("click", function () {
-                    mostrarPantalla(3);
-                });
+                        document.getElementById("btnBuscarEspecifico").addEventListener("click", function () {
+                            mostrarPantalla(2);
+                        });
 
-                document.getElementById("btnEjecutarBusqueda").addEventListener("click", function () {
-                    const texto = document.getElementById("txtBuscar").value.trim();
-                    const departamento = selectDepartamento.value;
+                        document.getElementById("btnGeneral").addEventListener("click", function () {
+                            mostrarPantalla(3);
+                        });
 
-                    if (texto === "") {
-                        alert("Escribe el empleo que estás buscando.");
-                        return;
-                    }
-                    if (departamento === "") {
-                        alert("Selecciona un departamento.");
-                        return;
-                    }
+                        document.getElementById("btnEjecutarBusqueda").addEventListener("click", function () {
+                            const texto = document.getElementById("txtBuscar").value.trim();
+                            const departamento = selectDepartamento.value;
 
-                    consultarEmpleos(texto, departamento, 2);
-                });
+                            if (texto === "") {
+                                alert("Escribe el empleo que estás buscando.");
+                                return;
+                            }
+                            if (departamento === "") {
+                                alert("Selecciona un departamento.");
+                                return;
+                            }
 
-                document.getElementById("btnTodos").addEventListener("click", function () {
-                    consultarEmpleos("", "", 3);
-                });
+                            consultarEmpleos(texto, departamento, 2);
+                        });
+
+                        document.getElementById("btnTodos").addEventListener("click", function () {
+                            consultarEmpleos("", "", 3);
+                        });
 
 async function consultarEmpleos(texto, departamento, pantallaRegreso) {
-    mostrarPantalla(4);
+            mostrarPantalla(4);
 
-    const resultados = document.getElementById("resultados");
-    const titulo = document.getElementById("tituloResultados");
-    const btnVolver = document.getElementById("btnVolverResultados");
+            const resultados = document.getElementById("resultados");
+            const titulo = document.getElementById("tituloResultados");
+            const btnVolver = document.getElementById("btnVolverResultados");
 
-   
-    btnVolver.onclick = function () {
-        mostrarPantalla(pantallaRegreso);
-    };
 
-    if (texto !== "") {
-        titulo.textContent = "RESULTADOS DE: " + texto;
-    } else if (departamento !== "") {
-        titulo.textContent = "EMPLEOS EN " + departamento.toUpperCase();
-    } else {
-        titulo.textContent = "EMPLEOS DISPONIBLES EN TODOS LOS DEPARTAMENTOS";
-    }
+            btnVolver.onclick = function () {
+                mostrarPantalla(pantallaRegreso);
+            };
 
-    resultados.innerHTML = "<p>Buscando empleos...</p>";
+            if (texto !== "") {
+                titulo.textContent = "RESULTADOS DE: " + texto;
+            } else if (departamento !== "") {
+                titulo.textContent = "EMPLEOS EN " + departamento.toUpperCase();
+            } else {
+                titulo.textContent = "EMPLEOS DISPONIBLES EN TODOS LOS DEPARTAMENTOS";
+            }
 
-    try {
-        const parametros = new URLSearchParams();
+            resultados.innerHTML = "<p>Buscando empleos...</p>";
 
-        if (texto !== "") {
-            parametros.set("texto", texto);
-        }
+            try {
+                const parametros = new URLSearchParams();
 
-        if (departamento !== "") {
-            parametros.set("departamento", departamento);
-        }
+                if (texto !== "") {
+                    parametros.set("texto", texto);
+                }
 
-        const respuesta = await fetch("/api/empleos?" + parametros.toString());
+                if (departamento !== "") {
+                    parametros.set("departamento", departamento);
+                }
 
-        if (!respuesta.ok) {
-            throw new Error("Error al consultar los empleos.");
-        }
+                const respuesta = await fetch("/api/empleos?" + parametros.toString());
 
-        const empleos = await respuesta.json();
+                if (!respuesta.ok) {
+                    throw new Error("Error al consultar los empleos.");
+                }
 
-        resultados.innerHTML = "";
+                const empleos = await respuesta.json();
 
-        if (empleos.length === 0) {
-            resultados.innerHTML = "<p>No se encontraron ofertas de empleo.</p>";
-            return;
-        }
+                resultados.innerHTML = "";
 
-        empleos.forEach(function (empleo) {
-            const tarjeta = document.createElement("div");
-            tarjeta.className = "oferta";
+                if (empleos.length === 0) {
+                    resultados.innerHTML = "<p>No se encontraron ofertas de empleo.</p>";
+                    return;
+                }
 
-            const nombre = document.createElement("h3");
-            nombre.textContent = empleo.titulo;
+                empleos.forEach(function (empleo) {
+                    const tarjeta = document.createElement("div");
+                    tarjeta.className = "oferta";
 
-            const lugar = document.createElement("p");
-            lugar.textContent = "Lugar: " + empleo.lugar;
+                    const nombre = document.createElement("h3");
+                    nombre.textContent = empleo.titulo;
 
-            const depto = document.createElement("p");
-            depto.textContent = "Departamento: " + empleo.departamento;
+                    const lugar = document.createElement("p");
+                    lugar.textContent = "Lugar: " + empleo.lugar;
 
-            const botonAplicar = document.createElement("button");
-            botonAplicar.textContent = "Aplicar";
-            botonAplicar.className = "btn-aplicar";
+                    const depto = document.createElement("p");
+                    depto.textContent = "Departamento: " + empleo.departamento;
 
-            botonAplicar.addEventListener("click", function () {
-                abrirFormularioSolicitud(empleo);
-            });
+                    const botonAplicar = document.createElement("button");
+                    botonAplicar.textContent = "Aplicar";
+                    botonAplicar.className = "btn-aplicar";
 
-            tarjeta.appendChild(nombre);
-            tarjeta.appendChild(lugar);
-            tarjeta.appendChild(depto);
-            tarjeta.appendChild(botonAplicar);
+                    botonAplicar.addEventListener("click", function () {
+                        abrirFormularioSolicitud(empleo);
+                    });
 
-            resultados.appendChild(tarjeta);
-        });
+                    tarjeta.appendChild(nombre);
+                    tarjeta.appendChild(lugar);
+                    tarjeta.appendChild(depto);
+                    tarjeta.appendChild(botonAplicar);
 
-    } catch (error) {
-        console.error("Error:", error);
-        resultados.innerHTML =
-            "<p>No se pudieron cargar los empleos. Verifica que el servidor esté funcionando.</p>";
-    }
+                    resultados.appendChild(tarjeta);
+                });
+
+            } catch (error) {
+                console.error("Error:", error);
+                resultados.innerHTML =
+                    "<p>No se pudieron cargar los empleos. Verifica que el servidor esté funcionando.</p>";
+            }
 }
 
-                function abrirFormularioSolicitud(empleo) {
-                    empleoSeleccionado = empleo;
-                    document.getElementById("subtituloPuesto").textContent =
-                        "Aplicando a: " + empleo.titulo + " (" + empleo.lugar + ")";
-                    mostrarPantalla(5);
-                }
+                        function abrirFormularioSolicitud(empleo) {
+                            empleoSeleccionado = empleo;
+                            document.getElementById("subtituloPuesto").textContent =
+                                "Aplicando a: " + empleo.titulo + " (" + empleo.lugar + ")";
+                            mostrarPantalla(5);
+                        }
 
-                
-                document.getElementById("appDui").addEventListener("input", function (e) {
-                    let valor = e.target.value.replace(/\D/g, "");
-                    if (valor.length > 8) valor = valor.slice(0, 8) + "-" + valor.slice(8, 9);
-                    e.target.value = valor;
-                });
 
-                document.getElementById("appCelular").addEventListener("input", function (e) {
-                    let valor = e.target.value.replace(/\D/g, "");
-                    if (valor.length > 4) valor = valor.slice(0, 4) + "-" + valor.slice(4, 8);
-                    e.target.value = valor;
-                });
+                        document.getElementById("appDui").addEventListener("input", function (e) {
+                            let valor = e.target.value.replace(/\D/g, "");
+                            if (valor.length > 8) valor = valor.slice(0, 8) + "-" + valor.slice(8, 9);
+                            e.target.value = valor;
+                        });
 
-                
-                document.getElementById("formSolicitud").addEventListener("submit", async function (e) {
-                    e.preventDefault();
+                        document.getElementById("appCelular").addEventListener("input", function (e) {
+                            let valor = e.target.value.replace(/\D/g, "");
+                            if (valor.length > 4) valor = valor.slice(0, 4) + "-" + valor.slice(4, 8);
+                            e.target.value = valor;
+                        });
 
-                    const dui = document.getElementById("appDui").value;
-                    if (dui.length < 10) {
-                        alert("Por favor ingresa un número de DUI válido (8 dígitos y el guion).");
-                        return;
-                    }
 
-                    const puestoAplicado = empleoSeleccionado ? empleoSeleccionado.titulo : "General";
-                    const departamentoAplicado = empleoSeleccionado ? empleoSeleccionado.departamento : "No especificado";
-                    const fechaActual = new Date().toLocaleDateString();
+                        document.getElementById("formSolicitud").addEventListener("submit", async function (e) {
+                            e.preventDefault();
 
-                    
-                    const nuevaSolicitud = {
-                        puesto: puestoAplicado,
-                        departamento: departamentoAplicado,
-                        fecha: fechaActual,
-                        estado: "Enviada"
-                    };
+                            const dui = document.getElementById("appDui").value;
+                            if (dui.length < 10) {
+                                alert("Por favor ingresa un número de DUI válido (8 dígitos y el guion).");
+                                return;
+                            }
 
-                   
-                    let historial = JSON.parse(localStorage.getItem("misSolicitudes")) || [];
-                    historial.push(nuevaSolicitud);
-                    localStorage.setItem("misSolicitudes", JSON.stringify(historial)); 
+                            const puestoAplicado = empleoSeleccionado ? empleoSeleccionado.titulo : "General";
+                            const departamentoAplicado = empleoSeleccionado ? empleoSeleccionado.departamento : "No especificado";
+                            const fechaActual = new Date().toLocaleDateString();
 
-                    
-                    document.getElementById("formSolicitud").reset();
-                    mostrarPantalla(6);
-                });
 
-               
-                function cargarHistorial() {
-                    const contenedor = document.getElementById("listaHistorial");
-                    let historial = JSON.parse(localStorage.getItem("misSolicitudes")) || [];
+                            const nuevaSolicitud = {
+                                puesto: puestoAplicado,
+                                departamento: departamentoAplicado,
+                                fecha: fechaActual,
+                                estado: "Enviada"
+                            };
 
-                    contenedor.innerHTML = "";
 
-                    if (historial.length === 0) {
-                        contenedor.innerHTML = "<p>Aún no has enviado ninguna solicitud.</p>";
-                        return;
-                    }
+                            let historial = JSON.parse(localStorage.getItem("misSolicitudes")) || [];
+                            historial.push(nuevaSolicitud);
+                            localStorage.setItem("misSolicitudes", JSON.stringify(historial));
 
-                    
-                    historial.reverse().forEach(function (solicitud) {
-                        const tarjeta = document.createElement("div");
-                        tarjeta.className = "solicitud-guardada";
 
-                        tarjeta.innerHTML = `
-                            <h3>${solicitud.puesto}</h3>
-                            <p><strong>Departamento:</strong> ${solicitud.departamento}</p>
-                            <p><strong>Fecha:</strong> ${solicitud.fecha}</p>
-                            <p><strong>Estado:</strong> <span style="color: #2e7d32; font-weight: bold;">✔ ${solicitud.estado}</span></p>
-                        `;
-                        contenedor.appendChild(tarjeta);
-                    });
-                }
+                            document.getElementById("formSolicitud").reset();
+                            mostrarPantalla(6);
+                        });
 
-                
-                document.getElementById("btnMisSolicitudes").addEventListener("click", function() {
-                    cargarHistorial();
-                    mostrarPantalla(7);
-                });
 
-                document.getElementById("btnIrHistorialExito").addEventListener("click", function() {
-                    cargarHistorial();
-                    mostrarPantalla(7);
-                });
+                        function escapar(valor) {
+                            const caja = document.createElement("div");
+                            caja.textContent = valor;
+                            return caja.innerHTML;
+                        }
 
-                document.getElementById("btnLimpiarHistorial").addEventListener("click", function() {
-                    if(confirm("¿Estás seguro de que quieres borrar tu historial de solicitudes local?")) {
-                        localStorage.removeItem("misSolicitudes");
-                        cargarHistorial();
-                    }
-                });
+                        function cargarHistorial() {
+                            const contenedor = document.getElementById("listaHistorial");
+                            let historial = JSON.parse(localStorage.getItem("misSolicitudes")) || [];
 
-                document.getElementById("btnCancelarSolicitud").addEventListener("click", function () {
-                    mostrarPantalla(4);
-                });
+                            contenedor.innerHTML = "";
 
-                document.querySelectorAll(".btnInicio").forEach(function (boton) {
-                    boton.addEventListener("click", function () {
-                        mostrarPantalla(1);
-                    });
-                });
+                            if (historial.length === 0) {
+                                contenedor.innerHTML = "<p>Aún no has enviado ninguna solicitud.</p>";
+                                return;
+                            }
+
+
+                            historial.reverse().forEach(function (solicitud) {
+                                const tarjeta = document.createElement("div");
+                                tarjeta.className = "solicitud-guardada";
+
+                                tarjeta.innerHTML = `
+                                    <h3>${escapar(solicitud.puesto)}</h3>
+                                    <p><strong>Departamento:</strong> ${escapar(solicitud.departamento)}</p>
+                                    <p><strong>Fecha:</strong> ${escapar(solicitud.fecha)}</p>
+                                    <p><strong>Estado:</strong> <span style="color: #2e7d32; font-weight: bold;">✔ ${escapar(solicitud.estado)}</span></p>
+                                `;
+                                contenedor.appendChild(tarjeta);
+                            });
+                        }
+
+
+                        document.getElementById("btnMisSolicitudes").addEventListener("click", function() {
+                            cargarHistorial();
+                            mostrarPantalla(7);
+                        });
+
+                        document.getElementById("btnIrHistorialExito").addEventListener("click", function() {
+                            cargarHistorial();
+                            mostrarPantalla(7);
+                        });
+
+                        document.getElementById("btnLimpiarHistorial").addEventListener("click", function() {
+                            if(confirm("¿Estás seguro de que quieres borrar tu historial de solicitudes local?")) {
+                                localStorage.removeItem("misSolicitudes");
+                                cargarHistorial();
+                            }
+                        });
+
+                        document.getElementById("btnCancelarSolicitud").addEventListener("click", function () {
+                            mostrarPantalla(4);
+                        });
+
+                        document.querySelectorAll(".btnInicio").forEach(function (boton) {
+                            boton.addEventListener("click", function () {
+                                mostrarPantalla(1);
+                            });
+                        });
     </script>
 
 </body>
-</html>   
+</html>
