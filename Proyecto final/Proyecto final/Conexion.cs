@@ -1,21 +1,15 @@
 ﻿using Microsoft.Data.SqlClient;
-using System.Data;
 
 namespace Proyecto_final
 {
     public static class Conexion
     {
-        public static SqlConnection cn = new SqlConnection(
-            "Server=(localdb)\\MSSQLLocalDB;Database=empleo_local;Integrated Security=True;TrustServerCertificate=True;");
+        private static readonly string cadena =
+            @"Server=(localdb)\MSSQLLocalDB;Database=empleo_local;Trusted_Connection=True;TrustServerCertificate=True;";
 
-        public static void Abrir()
+        public static SqlConnection Obtener()
         {
-            if (cn.State == ConnectionState.Closed) cn.Open();
-        }
-
-        public static void Cerrar()
-        {
-            if (cn.State == ConnectionState.Open) cn.Close();
+            return new SqlConnection(cadena);
         }
     }
 }
