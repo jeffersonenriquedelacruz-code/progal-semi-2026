@@ -6,6 +6,7 @@ namespace Proyecto_final
         static void Main()
         {
             ApplicationConfiguration.Initialize();
+            Application.Run(new FrmEmpresas());
         }
     }
 }

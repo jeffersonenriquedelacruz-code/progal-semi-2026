@@ -1,19 +1,14 @@
-﻿CREATE DATABASE empleo_local;
+﻿USE empleo_local;
 GO
-USE empleo_local;
-GO
-
 CREATE TABLE ciudades (
     id_ciudad INT IDENTITY(1,1) PRIMARY KEY,
     nombre NVARCHAR(80) NOT NULL,
     provincia NVARCHAR(80) NOT NULL
 );
-
 CREATE TABLE categorias (
     id_categoria INT IDENTITY(1,1) PRIMARY KEY,
     nombre NVARCHAR(80) NOT NULL UNIQUE
 );
-
 CREATE TABLE empresas (
     id_empresa INT IDENTITY(1,1) PRIMARY KEY,
     nombre NVARCHAR(100) NOT NULL,
@@ -24,7 +19,6 @@ CREATE TABLE empresas (
     id_ciudad INT NOT NULL,
     FOREIGN KEY (id_ciudad) REFERENCES ciudades(id_ciudad)
 );
-
 CREATE TABLE candidatos (
     id_candidato INT IDENTITY(1,1) PRIMARY KEY,
     nombre NVARCHAR(80) NOT NULL,
@@ -37,7 +31,6 @@ CREATE TABLE candidatos (
     id_ciudad INT NOT NULL,
     FOREIGN KEY (id_ciudad) REFERENCES ciudades(id_ciudad)
 );
-
 CREATE TABLE ofertas (
     id_oferta INT IDENTITY(1,1) PRIMARY KEY,
     titulo NVARCHAR(120) NOT NULL,
@@ -55,7 +48,6 @@ CREATE TABLE ofertas (
     FOREIGN KEY (id_categoria) REFERENCES categorias(id_categoria),
     FOREIGN KEY (id_ciudad) REFERENCES ciudades(id_ciudad)
 );
-
 CREATE TABLE postulaciones (
     id_postulacion INT IDENTITY(1,1) PRIMARY KEY,
     id_oferta INT NOT NULL,
@@ -68,3 +60,8 @@ CREATE TABLE postulaciones (
     FOREIGN KEY (id_candidato) REFERENCES candidatos(id_candidato)
 );
 GO
+INSERT INTO ciudades (nombre, provincia) VALUES
+('San Salvador', 'San Salvador'), ('Soyapango', 'San Salvador'),
+('Santa Tecla', 'La Libertad'), ('San Miguel', 'San Miguel');
+INSERT INTO categorias (nombre) VALUES
+('Ventas'), ('Mecánica'), ('Gastronomía'), ('Administración'), ('Tecnología');
